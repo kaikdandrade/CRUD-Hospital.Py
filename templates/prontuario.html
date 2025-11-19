@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <h1>Prontuário de {{paciente.nome}}</h1>
+    <a href="/pacientes">Voltar</a>
+
+
+    <form action="/prontuario/add/{{paciente.id}}" method="POST" class="card">
+        <textarea name="descricao" required></textarea>
+        <button>Adicionar</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Descrição</th>
+            <th>Data</th>
+            <th>Ações</th>
+        </tr>
+        {% for p in prontuarios %}
+        <tr>
+            <td>{{p.id}}</td>
+            <td>{{p.descricao}}</td>
+            <td>{{p.data}}</td>
+            <td>
+                <form action="/prontuario/edit/{{p.id}}" method="POST" class="inline">
+                    <textarea name="descricao" required>{{p.descricao}}</textarea>
+                    <input type="hidden" name="paciente_id" value="{{paciente.id}}">
+                    <button>Salvar</button>
+                </form>
+
+
+                <a class="del" href="/prontuario/delete/{{p.id}}/{{paciente.id}}">Excluir</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+
+</html>

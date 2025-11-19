@@ -1,0 +1,72 @@
+body {
+    font-family: Arial;
+    padding: 20px;
+    background: #f3f3f3;
+}
+
+
+h1 {
+    margin-bottom: 20px;
+}
+
+
+.btn {
+    background: #3498db;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+
+.card {
+    background: white;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+input,
+textarea {
+    padding: 8px;
+}
+
+
+button {
+    padding: 10px;
+    background: #2ecc71;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+
+.del {
+    color: red;
+    margin-left: 10px;
+}
+
+
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+}
+
+
+td,
+th {
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+
+.inline {
+    display: inline-block;
+}
