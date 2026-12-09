@@ -1,147 +1,53 @@
-# 🏥 Sistema de CRUD para Hospital
+# 🏥 MedCore — Sistema de Gestão Hospitalar (React + Vite + Tailwind CSS + Supabase)
 
-Este projeto é um **sistema simples de gerenciamento hospitalar** utilizando:
-
-- **Python (Flask)**
-- **MySQL**
-- **HTML + CSS + JavaScript**
-
-O sistema permite o CRUD completo de:
-
-- **Pacientes** (cadastrar, listar, editar e deletar)
-- **Prontuários** (adicionar, listar, editar e deletar)
-
-Ideal como trabalho acadêmico, protótipo ou estudo de CRUD com Flask + MySQL.
+Aplicação web hospitalar migrada de Flask/MySQL para **React 18 + TypeScript + Vite + Tailwind CSS**, integrada diretamente à API do **Supabase (PostgreSQL / PostgREST)** seguindo modelagem relacional normalizada (**1FN, 2FN e 3FN**).
 
 ---
 
-## 🚀 Funcionalidades
+## 🚀 Módulos e Tabelas Integradas
 
-### 👤 Pacientes
-- Cadastro de pacientes
-- Edição dos dados
-- Exclusão
-- Listagem completa
-
-### 📄 Prontuários
-- Adicionar prontuário para um paciente
-- Editar prontuário
-- Remover prontuário
-- Exibir todos os prontuários do paciente
+1. **Controle de Acesso e Usuários** (`permissoes`, `usuarios`, `usuario_permissoes` N:N)
+   - Cadastro de usuários com hash SHA-256 (`senha_hash`), ativação/inativação e concessão/revogação de permissões.
+2. **Corpo Clínico — 3FN** (`especialidades`, `medicos`, `medico_especialidades` N:N)
+   - Relação 1:1 entre `medicos` e `usuarios` (sem redundância de nome/e-mail), unicidade de `CRM + UF` e vínculo de múltiplas especialidades com CBO e RQE.
+3. **Pacientes, Alergias e Prontuário Eletrônico** (`pacientes`, `paciente_alergias`, `prontuarios`)
+   - CPF de 11 dígitos, tipo sanguíneo, endereço atomizado (1FN), alergias isoladas por gravidade (`leve`, `moderada`, `grave`) e prontuário único (relação 1:1).
+4. **Fluxo de Atendimento Clínico** (`agendamentos`, `consultas`, `exames`, `consulta_exames`, `prescricoes`)
+   - Agenda médica com trava de conflito de horário (`uq_medico_horario`), atendimento clínico com sinais vitais atomizados, solicitação/laudo de exames padronizados (TUSS) e emissão de prescrições médicas.
 
 ---
 
-## 📂 Estrutura do Projeto
+## ⚙️ Configuração do Banco de Dados no Supabase
 
+1. Crie um projeto no [Supabase](https://supabase.com/).
+2. Abra o **SQL Editor** do Supabase e execute o script completo disponível em [`database.sql`](./database.sql).
+3. Caso o **Row Level Security (RLS)** esteja habilitado nas tabelas para acesso via chave `anon`, configure as políticas de acordo com o perfil de segurança desejado.
+4. Copie o arquivo `.env.example` para `.env` na raiz do projeto e preencha suas credenciais:
+
+```env
+VITE_SUPABASE_URL=https://SEU-PROJETO.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_SUA_CHAVE_AQUI
 ```
-hospital-crud/
-│
-├── app.py                  # Arquivo principal Flask
-├── static/
-│   ├── style.css           # CSS da aplicação
-│   └── script.js           # JS opcional
-│
-├── templates/
-│   ├── index.html
-│   ├── pacientes.html
-│   ├── editar_paciente.html
-│   ├── prontuario.html
-│   └── layout.html         # Template base
-│
-└── README.md               # Este arquivo
-```
+
+> **Modo Homologação Local:** Caso as variáveis `.env` ainda não estejam preenchidas, o sistema inicia automaticamente em **Modo Homologação Local**, simulando todas as 14 tabelas e restrições relacionais (`UNIQUE`, `CHECK`, `ON DELETE RESTRICT/CASCADE`) para validação visual imediata com `npm run dev`.
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 📦 Scripts Disponíveis
 
-- **Python 3**
-- **Flask**
-- **MySQL** (mysql-connector-python)
-- **HTML5**
-- **CSS3**
-- **JavaScript**
+```bash
+# Instalar dependências
+npm install
 
----
+# Homologação / Servidor de desenvolvimento (Vite)
+npm run dev
 
-## 🗄️ Banco de Dados (MySQL)
+# Executar a suíte de testes automatizados (Vitest + Testing Library)
+npm run teste
 
-Crie o banco de dados com:
-```sql
-CREATE DATABASE hospital;
-USE hospital;
+# Iniciar aplicação (executa automaticamente `npm run teste` antes via prestart)
+npm start
 
-CREATE TABLE pacientes (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(255) NOT NULL,
-    cpf VARCHAR(20) NOT NULL,
-    nascimento DATE NOT NULL
-);
-
-CREATE TABLE prontuarios (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    paciente_id INT NOT NULL,
-    descricao TEXT NOT NULL,
-    FOREIGN KEY (paciente_id) REFERENCES pacientes(id) ON DELETE CASCADE
-);
+# Gerar build de produção (executa automaticamente `npm run teste` antes via prebuild)
+npm run build
 ```
-
----
-
-## 📦 Instalação
-
-### 1️⃣ Clone o projeto
-```
-git clone https://github.com/seuuser/hospital-crud.git
-cd hospital-crud
-```
-
-### 2️⃣ Instale as dependências
-```
-pip install flask mysql-connector-python
-```
-
-### 3️⃣ Configure o MySQL em `app.py`
-
-No trecho:
-```python
-def get_db():
-    return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="SUA_SENHA",
-        database="hospital"
-    )
-```
-
-### 4️⃣ Execute o projeto
-```
-python app.py
-```
-
-Acesse no navegador:
-👉 http://127.0.0.1:5000
-
----
-
-## 🧪 Como Usar
-
-1. Vá até **/pacientes** para cadastrar e gerenciar pacientes.
-2. Clique em **Prontuário** para acessar os prontuários do paciente.
-3. Insira, edite e exclua prontuários facilmente.
-
----
-
-## 🤝 Contribuição
-
-Sinta-se à vontade para melhorar o design, adicionar autenticação, criar API REST ou converter para Django.
-
----
-
-## 📜 Licença
-
-Uso livre para estudos, trabalhos acadêmicos e projetos pessoais.
-
----
-
-Se quiser, posso criar um **README mais completo**, com screenshots, gifs, badges ou instruções avançadas!
